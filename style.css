@@ -1,0 +1,137 @@
+/* Reset and center everything */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, pink, #8e44ad, blue);
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite;
+    overflow: hidden;
+}
+
+/* Animate gradient background */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Main container */
+.main-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vh;
+}
+
+/* QR Wrapper styling */
+.qr-wrapper {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1.5s ease forwards;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Title glow effect */
+.title {
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 2rem;
+    animation: glowText 2s infinite alternate;
+}
+
+@keyframes glowText {
+    0% {
+        text-shadow: 0 0 10px pink, 0 0 20px pink, 0 0 30px pink;
+    }
+    100% {
+        text-shadow: 0 0 20px blue, 0 0 30px #ff7eb3, 0 0 40px #ff7eb3;
+    }
+}
+
+/* Input styling */
+.qr-wrapper input {
+    width: 80%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 20px;
+    outline: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.qr-wrapper input:focus {
+    transform: scale(1.05);
+    box-shadow: 0px 8px 25px rgba(255, 255, 255, 0.5);
+}
+
+/* Button styling */
+.qr-wrapper button {
+    padding: 10px 20px;
+    color: white;
+    font-size: 16px;
+    background: linear-gradient(90deg, darkblue, blue);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.qr-wrapper button:hover {
+    background: linear-gradient(90deg, darkgreen, green);
+}
+
+/* QR result container */
+#qr-result {
+    margin-top: 20px;
+    display: none;
+}
+
+/* QR code display */
+#qr-code {
+    margin: auto;
+    padding: 10px;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 1);
+    animation: platform 1.5s infinite;
+}
+
+/* Glow animation for QR code */
+@keyframes platform {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.7);
+    }
+}
